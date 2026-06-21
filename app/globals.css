@@ -1,26 +1,73 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: 40 50% 98%;
+    --foreground: 24 10% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 24 10% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 10% 12%;
+    --primary: 24 95% 45%;
+    --primary-foreground: 40 50% 98%;
+    --secondary: 142 35% 25%;
+    --secondary-foreground: 40 50% 98%;
+    --muted: 30 20% 94%;
+    --muted-foreground: 24 8% 38%;
+    --accent: 174 60% 32%;
+    --accent-foreground: 40 50% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 15% 88%;
+    --input: 30 15% 88%;
+    --ring: 24 95% 45%;
+    --radius: 0.75rem;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* @layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; font-family: var(--font-inter), system-ui, sans-serif; }
+  h1, h2, h3, h4, h5 { font-family: var(--font-fraunces), Georgia, serif; letter-spacing: -0.02em; }
+} */
+
+/* Custom utilities */
+.text-balance { text-wrap: balance; }
+
+/* Animated gradient background */
+.gradient-amber {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #fbbf24 100%);
 }
+
+/* Mountain silhouette layered look (used in hero) */
+.mountain-clip {
+  clip-path: polygon(0 60%, 12% 40%, 22% 55%, 35% 25%, 48% 50%, 58% 30%, 72% 55%, 85% 35%, 100% 50%, 100% 100%, 0 100%);
+}
+
+/* Subtle noise overlay */
+.noise::after {
+  content: "";
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+/* Marquee */
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.animate-marquee { animation: marquee 30s linear infinite; }
+
+/* Subtle shimmer */
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.text-shimmer {
+  background: linear-gradient(90deg, #b45309 0%, #f59e0b 50%, #b45309 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+/* Smooth scroll */
+html { scroll-behavior: smooth; }
